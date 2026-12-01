@@ -3,7 +3,7 @@
 [Quantum Fourier Transform](https://en.wikipedia.org/wiki/Quantum_Fourier_transform)
 
 
-[name? what name]https://chen03iu.me/cse29-lab10/name)
+[name? what name?](https://chen03iu.me/cse29-lab10/name)
 
 
 
