@@ -6,7 +6,7 @@
 [name? what name?](https://chen03iu.me/cse29-lab10/name)
 
 
-
+[take me there](https://chen03iu.me/cse29-lab10/third.html)
 
 
 
