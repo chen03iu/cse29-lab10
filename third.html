@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dynamic Text Styler</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background-color: #121212;
+    }
+
+    #dynamic-text {
+      color: #ffffff;
+      font-family: Arial, sans-serif;
+      font-size: 32px;
+      text-align: center;
+      padding: 20px;
+      transition: all 0.2s ease;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="dynamic-text">This line of words changes every second!</div>
+
+  <script>
+    const textElement = document.getElementById('dynamic-text');
+
+    const colors = [
+      '#FF5733', '#33FF57', '#3380FF', '#F333FF', 
+      '#FFD700', '#00FFFF', '#FF69B4', '#FFFFFF'
+    ];
+
+    const fonts = [
+      'Arial, sans-serif',
+      '"Courier New", monospace',
+      'Georgia, serif',
+      '"Comic Sans MS", cursive',
+      'Impact, sans-serif',
+      '"Trebuchet MS", sans-serif',
+      '"Times New Roman", serif'
+    ];
+
+    const sizes = ['20px', '28px', '36px', '48px', '60px'];
+
+    const decorations = [
+      'none',
+      'underline',
+      'line-through',
+      'underline line-through'
+    ];
+
+    function getRandomItem(array) {
+      return array[Math.floor(Math.random() * array.length)];
+    }
+
+    function updateTextStyle() {
+      // Color, Font, and Size
+      textElement.style.color = getRandomItem(colors);
+      textElement.style.fontFamily = getRandomItem(fonts);
+      textElement.style.fontSize = getRandomItem(sizes);
+
+      // Bold (700) or Normal (400)
+      textElement.style.fontWeight = Math.random() > 0.5 ? 'bold' : 'normal';
+
+      // Italic or Normal
+      textElement.style.fontStyle = Math.random() > 0.5 ? 'italic' : 'normal';
+
+      // Underline, Slashed (line-through), Both, or None
+      textElement.style.textDecoration = getRandomItem(decorations);
+    }
+
+    // Run once immediately, then every 1000ms (1 second)
+    updateTextStyle();
+    setInterval(updateTextStyle, 1000);
+  </script>
+
+</body>
+</html>
